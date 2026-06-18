@@ -6,16 +6,20 @@ import PackageDescription
 let package = Package(
   name: "open_mail_app_plus",
   platforms: [
-    .iOS("12.0")
+    .iOS("13.0")
   ],
   products: [
     .library(name: "open-mail-app-plus", targets: ["open_mail_app_plus"])
   ],
-  dependencies: [],
+  dependencies: [
+    .package(name: "FlutterFramework", path: "../FlutterFramework")
+  ],
   targets: [
     .target(
       name: "open_mail_app_plus",
-      dependencies: [],
+      dependencies: [
+        .product(name: "FlutterFramework", package: "FlutterFramework")
+      ],
       resources: [
         .process("PrivacyInfo.xcprivacy")
       ]
